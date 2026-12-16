@@ -120,6 +120,35 @@
   services.xrdp.enable = true;
   services.xrdp.defaultWindowManager = "startplasma-x11";
 
+  # RustDesk host daemon for live-screen remote assistance (supports direct Tailscale IP access).
+  systemd.services.rustdesk = {
+    description = "RustDesk Remote Desktop Service";
+    after = [ "network-online.target" "systemd-user-sessions.service" "display-manager.service" ];
+    wants = [ "network-online.target" ];
+    wantedBy = [ "multi-user.target" ];
+    path = with pkgs; [
+      rustdesk-flutter
+      coreutils
+      procps
+      systemd
+      shadow
+      xhost
+      which
+      bash
+      "/run/wrappers"
+    ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.rustdesk-flutter}/bin/rustdesk --service";
+      Restart = "always";
+      RestartSec = 5;
+      KillMode = "mixed";
+      TimeoutStopSec = 30;
+      User = "root";
+      LimitNOFILE = 100000;
+    };
+  };
+
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -201,6 +230,7 @@
     firefox
 
     tigervnc
+    rustdesk-flutter
     samba
 
     lutris
