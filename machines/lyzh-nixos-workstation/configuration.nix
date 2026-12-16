@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports =
@@ -17,8 +17,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelPackages = pkgs.linuxPackages_6_18;
   boot.supportedFilesystems = [ "btrfs" ];
   boot.kernelModules = [ "tun" "tcp_bbr" ];
   boot.blacklistedKernelModules = [ "nouveau" ];
@@ -80,7 +79,7 @@
   hardware.nvidia.modesetting.enable = true;
   hardware.nvidia.nvidiaSettings = true;
   hardware.nvidia.powerManagement.enable = true;
-  # hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest;
+  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.stable;
   hardware.graphics.enable = true;
   hardware.graphics.enable32Bit = true;
   hardware.graphics.extraPackages = with pkgs; [ intel-media-driver libva-vdpau-driver libvdpau-va-gl intel-compute-runtime];
@@ -265,7 +264,13 @@
   # services.cloudflare-warp.enable = true;
   services.tailscale.enable = true;
   services.v2raya.enable = true;
-  services.mihomo.webui = pkgs.metacubexd;
+  services.mihomo = {
+    enable = true;
+    tunMode = true;
+    configFile = "/etc/mihomo/config.yaml";
+    webui = pkgs.metacubexd;
+  };
+  systemd.services.mihomo.serviceConfig.DeviceAllow = lib.mkForce [ "/dev/net/tun rw" ];
 
   programs.clash-verge = {
     enable = true;
