@@ -1,0 +1,49 @@
+# Oilfield wellhead / lubricator pressure ratings (API Spec 6A & SY/T 5127).
+table_meta:
+  name: pressure_classes
+  description: 井口与防喷管额定工作压力、静水压试验压力与最小安全系数参考表
+pressure_classes:
+  35MPa_5K:
+    aliases: ['35MPa', '5000psi', '5K', '35MPa_5K']
+    working_pressure_mpa: 34.5
+    hydrostatic_test_pressure_mpa: 51.7
+    hydrotest_multiplier: 1.5
+    min_yield_safety_factor_working: 2.0
+    min_yield_safety_factor_hydrotest: 1.25
+    standard_code: API Spec 6A / SY/T 5127
+    year: '2018'
+    table_ref: Table 2 / Section 11.2 (5000 psi / 34.5 MPa 额定壳体水压试验 1.5x)
+    verification_note: 现场出厂水压试验保压时间及 PSL 要求请以本地 API Spec 6A 第 21 版复核。
+  70MPa_10K:
+    aliases: ['70MPa', '10000psi', '10K', '70MPa_10K']
+    working_pressure_mpa: 69.0
+    hydrostatic_test_pressure_mpa: 103.5
+    hydrotest_multiplier: 1.5
+    min_yield_safety_factor_working: 2.0
+    min_yield_safety_factor_hydrotest: 1.20
+    standard_code: API Spec 6A / SY/T 5127
+    year: '2018'
+    table_ref: Table 2 / Section 11.2 (10000 psi / 69.0 MPa 额定壳体水压试验 1.5x)
+    verification_note: 国内常按标称 70 MPa 工作、105 MPa 水压试验校核；防喷管扣型端部需做非线性接触/路径线性化复核。
+  105MPa_15K:
+    aliases: ['105MPa', '15000psi', '15K', '105MPa_15K']
+    working_pressure_mpa: 103.5
+    hydrostatic_test_pressure_mpa: 155.2
+    hydrotest_multiplier: 1.5
+    min_yield_safety_factor_working: 2.0
+    min_yield_safety_factor_hydrotest: 1.15
+    standard_code: API Spec 6A / SY/T 5127
+    year: '2018'
+    table_ref: Table 2 / Section 11.2 (15000 psi / 103.5 MPa 超高压防喷管水压试验 1.5x)
+    verification_note: 超高压 105 MPa 防喷管必须结合 ASME BPVC Sec. VIII Div. 2 / NB/T 47003 弹塑性或应力线性化校核。
+  140MPa_20K:
+    aliases: ['140MPa', '20000psi', '20K', '140MPa_20K']
+    working_pressure_mpa: 138.0
+    hydrostatic_test_pressure_mpa: 207.0
+    hydrotest_multiplier: 1.5
+    min_yield_safety_factor_working: 2.0
+    min_yield_safety_factor_hydrotest: 1.15
+    standard_code: API Spec 6A
+    year: '2018'
+    table_ref: Table 2 (20000 psi / 138.0 MPa)
+    verification_note: 极端高压等级，必须使用 Code_Aster 非线性弹塑性仿真及第三方规范复核。

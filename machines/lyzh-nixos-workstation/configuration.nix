@@ -167,6 +167,15 @@
     # packages = with pkgs; [];
   };
 
+  users.users.liuchun = {
+    isNormalUser = true;
+    description = "Liu Chun (Oilfield CAx)";
+    extraGroups = [ "networkmanager" "video" "render" ];
+    shell = pkgs.zsh;
+    autoSubUidGidRange = true;
+    initialHashedPassword = "$6$rounds=656000$TTDStREa1TUgYe.F$CDT1.M9j9ROqtRXA87X1l.6TsNnJGFp6ihYgMx9C8GnsB0lSDNr//A192FLB5OEAa66ILwBWrqm7OXmsIgRSX0";
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 

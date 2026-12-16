@@ -1,0 +1,80 @@
+# Conservative CNC lathe cutting parameter baselines for oilfield steels.
+table_meta:
+  name: turning_tools
+  description: 数控车床保守切削参数基线（仅用于工艺草稿，须经工艺员结合刀具样本复核）
+  standard_code: 机械加工工艺手册 (第3版) / ISO 513
+  year: '2020'
+  table_ref: 车削切削用量推荐表 (保守草稿基线)
+parameters:
+  - material_group: alloy_steel
+    operation: rough_od
+    insert_grade: CNMG120408-PM (ISO P25)
+    vc_m_min: 140
+    feed_mm_rev: 0.25
+    doc_mm: 2.0
+    max_spindle_rpm: 1500
+    coolant: flood_M08
+    standard_code: 机械加工工艺手册 / ISO 513
+    year: '2020'
+    table_ref: 合金调质钢外圆粗车基线 (42CrMo/35CrMo)
+    verification_note: 细长管件须降低切深至 1.0~1.5 mm 并使用跟刀架/中心架防振。
+  - material_group: alloy_steel
+    operation: finish_od
+    insert_grade: DNMG150404-PF (ISO P15)
+    vc_m_min: 180
+    feed_mm_rev: 0.12
+    doc_mm: 0.4
+    max_spindle_rpm: 1800
+    coolant: flood_M08
+    standard_code: 机械加工工艺手册 / ISO 513
+    year: '2020'
+    table_ref: 合金调质钢外圆精车基线
+    verification_note: 密封配合段需控制表面粗糙度 Ra <= 0.8 um。
+  - material_group: alloy_steel
+    operation: groove
+    insert_grade: MGMN300-M (3.0 mm 切槽刀)
+    vc_m_min: 90
+    feed_mm_rev: 0.08
+    doc_mm: 1.0
+    max_spindle_rpm: 900
+    coolant: flood_M08
+    standard_code: 机械加工工艺手册 / ISO 513
+    year: '2020'
+    table_ref: O 型圈槽切槽保守基线
+    verification_note: 采用 G75 分步啄式断屑，槽底转角 R 须满足 GB/T 3452.3。
+  - material_group: stainless_steel
+    operation: rough_od
+    insert_grade: CNMG120408-MM (ISO M25)
+    vc_m_min: 95
+    feed_mm_rev: 0.20
+    doc_mm: 1.5
+    max_spindle_rpm: 1200
+    coolant: flood_M08
+    standard_code: 机械加工工艺手册 / ISO 513
+    year: '2020'
+    table_ref: 沉淀硬化不锈钢(17-4PH)外圆粗车基线
+    verification_note: 严禁过低进给导致加工硬化，务必充分冷却。
+  - material_group: stainless_steel
+    operation: finish_od
+    insert_grade: DNMG150404-MF (ISO M15)
+    vc_m_min: 120
+    feed_mm_rev: 0.10
+    doc_mm: 0.3
+    max_spindle_rpm: 1500
+    coolant: flood_M08
+    standard_code: 机械加工工艺手册 / ISO 513
+    year: '2020'
+    table_ref: 沉淀硬化不锈钢(17-4PH)外圆精车基线
+    verification_note: 精车后实测圆度与粗糙度。
+  - material_group: nickel_alloy
+    operation: rough_od
+    insert_grade: CNMG120408-SM (ISO S15)
+    vc_m_min: 35
+    feed_mm_rev: 0.15
+    doc_mm: 1.0
+    max_spindle_rpm: 600
+    coolant: high_pressure_M08
+    standard_code: 机械加工工艺手册 / ISO 513
+    year: '2020'
+    table_ref: 镍基合金(Inconel 718)外圆粗车保守基线
+    verification_note: 镍基合金切屑热极高，仅作草稿，必须由工艺员核定专用牌号与高压冷却。

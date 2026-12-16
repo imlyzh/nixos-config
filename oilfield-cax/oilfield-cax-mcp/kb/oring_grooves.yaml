@@ -1,0 +1,88 @@
+# Deterministic O-ring seal groove baseline table (GB/T 3452.3-2005 & ISO 3601-2).
+table_meta:
+  name: oring_grooves
+  description: 液压/井下静密封与往复动密封 O 型圈沟槽参考尺寸（单位 mm）
+  standard_code: GB/T 3452.3
+  year: '2005'
+  table_ref: 表 2 / 表 3 (径向静密封无挡圈与单/双挡圈沟槽)
+grooves:
+  - wire_diameter_mm: 1.80
+    application: static_radial
+    groove_depth_min_mm: 1.30
+    groove_depth_max_mm: 1.40
+    groove_width_no_backup_min_mm: 2.30
+    groove_width_no_backup_max_mm: 2.50
+    groove_width_one_backup_min_mm: 3.60
+    groove_width_one_backup_max_mm: 3.80
+    corner_radius_r1_mm: 0.30
+    compression_ratio_min: 0.15
+    compression_ratio_max: 0.30
+    max_fill_ratio: 0.85
+    standard_code: GB/T 3452.3
+    year: '2005'
+    table_ref: 表 2 (d2=1.80 mm 径向静密封)
+    verification_note: 高压井下(>20 MPa)强烈建议配 PTFE/PEEK 挡圈并核对径向间隙。
+  - wire_diameter_mm: 2.65
+    application: static_radial
+    groove_depth_min_mm: 2.00
+    groove_depth_max_mm: 2.15
+    groove_width_no_backup_min_mm: 3.40
+    groove_width_no_backup_max_mm: 3.70
+    groove_width_one_backup_min_mm: 4.90
+    groove_width_one_backup_max_mm: 5.20
+    corner_radius_r1_mm: 0.50
+    compression_ratio_min: 0.15
+    compression_ratio_max: 0.30
+    max_fill_ratio: 0.85
+    standard_code: GB/T 3452.3
+    year: '2005'
+    table_ref: 表 2 (d2=2.65 mm 径向静密封)
+    verification_note: 高温井下需同时核对氟橡胶(FKM/FFKM)热膨胀后的槽填充率 ≤85%。
+  - wire_diameter_mm: 3.55
+    application: static_radial
+    groove_depth_min_mm: 2.75
+    groove_depth_max_mm: 2.95
+    groove_width_no_backup_min_mm: 4.60
+    groove_width_no_backup_max_mm: 4.90
+    groove_width_one_backup_min_mm: 6.20
+    groove_width_one_backup_max_mm: 6.60
+    corner_radius_r1_mm: 0.60
+    compression_ratio_min: 0.15
+    compression_ratio_max: 0.28
+    max_fill_ratio: 0.85
+    standard_code: GB/T 3452.3
+    year: '2005'
+    table_ref: 表 2 (d2=3.55 mm 径向静密封)
+    verification_note: 井下传感器外壳最常用截面；高压工况须采用双道 O 型圈加 PEEK 挡圈。
+  - wire_diameter_mm: 5.30
+    application: static_radial
+    groove_depth_min_mm: 4.20
+    groove_depth_max_mm: 4.45
+    groove_width_no_backup_min_mm: 6.90
+    groove_width_no_backup_max_mm: 7.30
+    groove_width_one_backup_min_mm: 8.80
+    groove_width_one_backup_max_mm: 9.20
+    corner_radius_r1_mm: 0.80
+    compression_ratio_min: 0.15
+    compression_ratio_max: 0.26
+    max_fill_ratio: 0.85
+    standard_code: GB/T 3452.3
+    year: '2005'
+    table_ref: 表 2 (d2=5.30 mm 径向静密封)
+    verification_note: 适用于大口径防喷管或短节静密封，请核对配合间隙以防挤出。
+  - wire_diameter_mm: 3.55
+    application: dynamic_reciprocating
+    groove_depth_min_mm: 2.95
+    groove_depth_max_mm: 3.10
+    groove_width_no_backup_min_mm: 4.80
+    groove_width_no_backup_max_mm: 5.10
+    groove_width_one_backup_min_mm: 6.40
+    groove_width_one_backup_max_mm: 6.80
+    corner_radius_r1_mm: 0.60
+    compression_ratio_min: 0.10
+    compression_ratio_max: 0.20
+    max_fill_ratio: 0.80
+    standard_code: GB/T 3452.3
+    year: '2005'
+    table_ref: 表 3 (d2=3.55 mm 往复动密封)
+    verification_note: 往复动密封表面粗糙度 Ra 须控制在 0.2~0.4 um。

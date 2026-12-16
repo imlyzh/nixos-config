@@ -1,0 +1,36 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@deepseek-ai/dsh-client-ui-sidechat": "0.3.0-rc.3",
+    "@liustack/modsearch": "5.10.17",
+    "@michengai/dsh-skills-manager": "1.5.15",
+    "dsh-context": "0.96.0",
+    "dsh-notify-me": "1.28.13",
+    "dshmarket": "1.88.3"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-desktop-host",
+        "@deepseek-ai/dsh-timeline",
+        "@deepseek-ai/dsh-experimental-terminal-bundle",
+        "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+        "@deepseek-ai/dsh-client-ui-connectors",
+        "@deepseek-ai/dsh-client-ui-sidechat",
+        "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+        "@deepseek-ai/dsh-experimental-session-titles-bundle",
+        "@deepseek-ai/dsh-experimental-session-search",
+        "@deepseek-ai/dsh-session-auto-resume",
+        "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+        "@michengai/dsh-skills-manager",
+        "dsh-notify-me",
+        "dsh-context",
+        "@liustack/modsearch",
+        "dshmarket"
+      ]
+    }
+  }
+}

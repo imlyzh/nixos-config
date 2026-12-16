@@ -108,6 +108,13 @@
           modules = [
             ./machines/lyzh-nixos-workstation/configuration.nix
             ./services/matrix-services.nix
+            ./oilfield-cax/nix/nixos-module.nix
+            {
+              services.oilfieldCax = {
+                enable = true;
+                nvidiaSupport = true;
+              };
+            }
             home-manager.nixosModules.home-manager
             {
               home-manager.extraSpecialArgs = { inherit inputs; };
@@ -126,6 +133,41 @@
                   (import "${home-config}/home/linux-desktop-apps.nix")
                   (import "${home-config}/home/battlenet-games.nix")
                   ];
+              };
+              home-manager.users.liuchun = { pkgs, ... }: {
+                imports = [
+                  ./oilfield-cax/nix/home-module.nix
+                ];
+
+                home = {
+                  username = "liuchun";
+                  homeDirectory = "/home/liuchun";
+                  stateVersion = "25.11";
+                };
+
+                nixpkgs.config.allowUnfree = true;
+                programs.home-manager.enable = true;
+
+                programs.zsh = {
+                  enable = true;
+                  oh-my-zsh = {
+                    enable = true;
+                    plugins = [ "git" ];
+                    theme = "robbyrussell";
+                  };
+                };
+
+                programs.bash.enable = true;
+                programs.git.enable = true;
+
+                home.packages = with pkgs; [
+                  firefox
+                  vscode
+                  kitty
+                  noto-fonts-cjk-sans
+                ];
+
+                programs.oilfieldCax.enable = true;
               };
               home-manager.backupFileExtension = "backup";
             }

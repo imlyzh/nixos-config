@@ -1,0 +1,205 @@
+# Sanitized DeepSeek Harness profile patch for Oilfield/Mechanical CAx on NixOS.
+# Rendered by dsh-profile/render-profile.sh.
+# ZERO accounts, ZERO API keys, ZERO personal MCPs or macOS paths.
+# Configure your cloud LLM API Key directly in DSH Settings -> Account / Providers.
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-08-13.1
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: detailed
+    collapseTiming: next-input
+    performanceUsage: detailed
+    linkOpening: new-tab
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: true
+- id: ui-theme
+  name: "@deepseek-ai/dsh-client-ui-theme"
+  config:
+    fontSize: 14
+    codeFontSize: 11
+    terminalFontSize: 13
+- id: agent-preset-registry
+  name: "@deepseek-ai/dsh-agent-preset-registry"
+  config:
+    default: standard
+    selectedDefault: ptc
+- id: ptc-runtime
+  name: "@deepseek-ai/dsh-ptc-runtime-node"
+  config:
+    executionMode: per-call
+    scriptPersistence: false
+- id: ui-sidebar-documentpreview
+  name: "@deepseek-ai/dsh-client-ui-sidebar-documentpreview"
+  config:
+    newFilePreview: true
+- id: plugin-market
+  name: "@deepseek-ai/dsh-plugin-market"
+  config:
+    indexes:
+      - https://dshopen.org/index.json
+- id: modsearch
+  config:
+    xSearch: false
+    readPage: false
+- id: dsh-context
+  name: dsh-context
+  disabled: false
+  config:
+    defaultPlacement: all
+    defaultOverviewRange: 7d
+- id: completion-notify
+  disabled: false
+- id: optional-terminal-pwsh
+  disabled: true
+- id: timeline-experimental
+  name: "@deepseek-ai/dsh-timeline"
+  config:
+    reportsEnabled: true
+    intervalMs: 900000
+    rollupFactors:
+      - 4
+      - 4
+      - 2
+    language: ui
+    progressDecimals: 2
+    segmentedProgress: true
+    allowTodo: false
+    autoOpenSidebar: true
+    reminderIterations: 24
+    taskPrompt: Use short, outcome-based titles. Break deliverables into checkable
+      child actions. State the result or blocker in note. Use details for
+      evidence, limits, and the effect on the goal. Explain unfamiliar names and
+      what meaningful measurements show. Include counts only when they answer
+      the user's question.
+    summaryPrompt: Focus on what changed and why it matters to the user's goal. Lead
+      with a concrete result or finding. Add useful evidence, consequences, and
+      remaining gaps when the record supports them.
+    levelPrompts:
+      - ""
+      - ""
+      - ""
+      - ""
+- id: ui-cua
+  name: "@deepseek-ai/dsh-cua"
+  config:
+    enabled: false
+    blockSystemInput: true
+- id: llm-deepseek
+  name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+  config:
+    # Leave blank: enter your cloud LLM API Key directly in DSH Settings UI.
+    models: []
+# --- Local CAx & Standards MCP Servers (all local, never upload drawings/standards) ---
+- insert:
+    - id: mcp-server-oilfield-cax
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: oilfield-cax
+        toolLoading: on-demand
+        transport: stdio
+        command: "@OILFIELD_CAX_MCP_BIN@"
+        args: []
+        env:
+          OILFIELD_CAX_HOME: "@OILFIELD_CAX_HOME@"
+          OILFIELD_CAX_KB_DIR: "@OILFIELD_CAX_HOME@/kb"
+- insert:
+    - id: mcp-server-qmd
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      disabled: @QMD_DISABLED@
+      config:
+        serverName: qmd
+        toolLoading: on-demand
+        transport: stdio
+        command: "@QMD_BIN@"
+        args:
+          - mcp
+        env:
+          QMD_INDEX_PATH: "@OILFIELD_CAX_HOME@/qmd-index"
+- insert:
+    - id: mcp-server-playwright
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      disabled: @PLAYWRIGHT_DISABLED@
+      config:
+        serverName: playwright
+        toolLoading: on-demand
+        transport: stdio
+        command: "@NPX_BIN@"
+        args:
+          - --yes
+          - "@playwright/mcp@latest"
+          - --headless
+          - --executable-path
+          - "@CHROMIUM_BIN@"
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: "@CHROMIUM_BIN@"
+- insert:
+    - id: mcp-server-build123d
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      disabled: @BUILD123D_DISABLED@
+      config:
+        serverName: build123d
+        toolLoading: on-demand
+        transport: stdio
+        command: "@OILFIELD_CAX_HOME@/.venv-build123d/bin/build123d-mcp"
+        args: []
+- insert:
+    - id: mcp-server-freecad
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      disabled: @FREECAD_DISABLED@
+      config:
+        serverName: freecad
+        toolLoading: on-demand
+        transport: stdio
+        command: "@UV_BIN@"
+        args:
+          - tool
+          - run
+          - freecad-mcp
+- insert:
+    - id: mcp-server-calculix
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      disabled: @CALCULIX_DISABLED@
+      config:
+        serverName: calculix
+        toolLoading: on-demand
+        transport: stdio
+        command: "@OILFIELD_CAX_HOME@/.venv-calculix/bin/mcp-calculix"
+        args: []
+- insert:
+    - id: mcp-server-paraview
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      disabled: @PARAVIEW_DISABLED@
+      config:
+        serverName: paraview
+        toolLoading: on-demand
+        transport: stdio
+        command: "@OILFIELD_CAX_HOME@/.venv-paraview/bin/paraview-mcp"
+        args: []
+- insert:
+    - id: mcp-server-blender
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      disabled: @BLENDER_DISABLED@
+      config:
+        serverName: blender
+        toolLoading: on-demand
+        transport: stdio
+        command: "@UV_BIN@"
+        args:
+          - tool
+          - run
+          - blender-mcp
+- insert:
+    - id: mcp-server-mineru
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      disabled: @MINERU_DISABLED@
+      config:
+        serverName: mineru
+        toolLoading: on-demand
+        transport: stdio
+        command: "@OILFIELD_CAX_HOME@/.venv-mineru/bin/mineru-mcp"
+        args: []

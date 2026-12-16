@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "sources": {
+    "dsh": true,
+    "agents": true,
+    "ccswitch": false,
+    "codex": false,
+    "claude": false,
+    "gemini": false,
+    "opencode": false,
+    "cursor": false,
+    "copilot": false,
+    "windsurf": false,
+    "windsurf-user": false,
+    "trae": false,
+    "dsh-office": true,
+    "trae-cn": false,
+    "openclaw": false,
+    "clawdbot": false,
+    "roo": false,
+    "codebuddy": false,
+    "workbuddy": false,
+    "qoder": false,
+    "qoder-cn": false,
+    "lingma": false,
+    "antigravity": false
+  },
+  "disabledSkills": {
+    "dsh": [],
+    "agents": [
+      "grilling"
+    ]
+  },
+  "enabledSkills": {
+    "dsh": [
+      "learning-coach"
+    ],
+    "agents": [
+      "cax-guide",
+      "standards-lookup",
+      "oilfield-tubular-cad",
+      "pressure-fea-check",
+      "cnc-lathe-safety",
+      "grill-me",
+      "handoff"
+    ]
+  },
+  "entryLocation": "settings",
+  "sidebarEntry": false,
+  "categories": {
+    "oilfield-cax": "石油机械 CAx 定制"
+  },
+  "categoryMembers": {
+    "oilfield-cax": [
+      "cax-guide",
+      "standards-lookup",
+      "oilfield-tubular-cad",
+      "pressure-fea-check",
+      "cnc-lathe-safety"
+    ]
+  },
+  "categoryOrder": [
+    "oilfield-cax"
+  ],
+  "customNotes": {}
+}

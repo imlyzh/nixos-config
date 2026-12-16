@@ -1,0 +1,59 @@
+# Deterministic ISO/GB limit deviations table (GB/T 1800.2-2020 / ISO 286-2).
+# Deviations in micrometers (um).
+table_meta:
+  name: tolerances
+  description: 常用轴/孔极限偏差确定性查表 (GB/T 1800.2-2020，单位 um)
+  standard_code: GB/T 1800.2
+  year: '2020'
+  table_ref: 表 6 / 表 22 (常用 H7/H8/H9 孔与 f7/g6/h6/h8 轴)
+bands:
+  - min_mm: 18
+    max_mm: 30
+    fits:
+      H7: [0, 21]
+      H8: [0, 33]
+      H9: [0, 52]
+      f7: [-41, -20]
+      g6: [-20, -7]
+      h6: [-13, 0]
+      h8: [-33, 0]
+  - min_mm: 30
+    max_mm: 50
+    fits:
+      H7: [0, 25]
+      H8: [0, 39]
+      H9: [0, 62]
+      f7: [-50, -25]
+      g6: [-25, -9]
+      h6: [-16, 0]
+      h8: [-39, 0]
+  - min_mm: 50
+    max_mm: 80
+    fits:
+      H7: [0, 30]
+      H8: [0, 46]
+      H9: [0, 74]
+      f7: [-60, -30]
+      g6: [-29, -10]
+      h6: [-19, 0]
+      h8: [-46, 0]
+  - min_mm: 80
+    max_mm: 120
+    fits:
+      H7: [0, 35]
+      H8: [0, 54]
+      H9: [0, 87]
+      f7: [-71, -36]
+      g6: [-34, -12]
+      h6: [-22, 0]
+      h8: [-54, 0]
+  - min_mm: 120
+    max_mm: 180
+    fits:
+      H7: [0, 40]
+      H8: [0, 63]
+      H9: [0, 100]
+      f7: [-83, -43]
+      g6: [-39, -14]
+      h6: [-25, 0]
+      h8: [-63, 0]

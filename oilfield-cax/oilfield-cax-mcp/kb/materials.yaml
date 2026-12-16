@@ -1,0 +1,108 @@
+# Deterministic mechanical/oilfield material baseline table.
+# Every entry carries standard_code, year, table_ref, and verification_note.
+# Replace or extend with your organization's licensed standard values as needed.
+table_meta:
+  name: materials
+  description: 井下管件与防喷管常用金属材料力学性能及高温屈服折减系数
+  units:
+    density_kg_m3: kg/m^3
+    youngs_modulus_mpa: MPa
+    yield_strength_20c_mpa: MPa
+    tensile_strength_20c_mpa: MPa
+    temperature_c: degC
+materials:
+  42CrMo:
+    aliases: ['42CrMo', '4140', 'AISI 4140', '42CrMoA']
+    group: alloy_steel
+    standard_code: GB/T 3077
+    year: '2015'
+    table_ref: 表 5 (调质态典型参考，井下防硫工况须按 NACE MR0175/ISO 15156 控硬度 ≤22 HRC)
+    density_kg_m3: 7850
+    youngs_modulus_mpa: 210000
+    poissons_ratio: 0.29
+    yield_strength_20c_mpa: 755
+    tensile_strength_20c_mpa: 930
+    sour_service_max_hrc: 22
+    temp_derating_yield:
+      20: 1.00
+      100: 0.94
+      150: 0.90
+      200: 0.85
+      250: 0.80
+    verification_note: 调质件随壁厚截面尺寸存在尺寸效应，最终出图前请以本地标准库 GB/T 3077-2015 及材料质保书复核。
+  35CrMo:
+    aliases: ['35CrMo', '4130', 'AISI 4130']
+    group: alloy_steel
+    standard_code: GB/T 3077
+    year: '2015'
+    table_ref: 表 5 (防喷管/井口承压筒体常用调质合金钢)
+    density_kg_m3: 7850
+    youngs_modulus_mpa: 210000
+    poissons_ratio: 0.29
+    yield_strength_20c_mpa: 655
+    tensile_strength_20c_mpa: 830
+    sour_service_max_hrc: 22
+    temp_derating_yield:
+      20: 1.00
+      100: 0.95
+      150: 0.91
+      200: 0.86
+      250: 0.81
+    verification_note: 防喷管按 API Spec 6A 75K/60K 级使用时，应以 517 MPa (75 ksi) 或 414 MPa (60 ksi) 最低屈服为准并核对采购规范。
+  17-4PH_H1150D:
+    aliases: ['17-4PH', '05Cr17Ni4Cu4Nb', 'S17400', '17-4PH_H1150D']
+    group: stainless_steel
+    standard_code: ASTM A564 / NACE MR0175
+    year: '2019'
+    table_ref: Table 2 (H1150D 双重时效耐硫状态典型下限)
+    density_kg_m3: 7780
+    youngs_modulus_mpa: 196000
+    poissons_ratio: 0.27
+    yield_strength_20c_mpa: 725
+    tensile_strength_20c_mpa: 860
+    sour_service_max_hrc: 33
+    temp_derating_yield:
+      20: 1.00
+      100: 0.95
+      150: 0.92
+      200: 0.88
+      250: 0.84
+    verification_note: 井下传感器外壳高强度耐蚀常用；H900 状态不适用于含 H2S 工况，请以本地 ASTM A564 与 ISO 15156 复核。
+  Inconel_718:
+    aliases: ['Inconel 718', 'Inconel_718', 'GH4169', 'N07718']
+    group: nickel_alloy
+    standard_code: API 6ACRA / ASTM B637
+    year: '2015'
+    table_ref: Table 1 (120K 井下高温高压耐蚀无磁外壳)
+    density_kg_m3: 8190
+    youngs_modulus_mpa: 200000
+    poissons_ratio: 0.29
+    yield_strength_20c_mpa: 827
+    tensile_strength_20c_mpa: 1034
+    sour_service_max_hrc: 40
+    temp_derating_yield:
+      20: 1.00
+      100: 0.97
+      150: 0.95
+      200: 0.93
+      250: 0.91
+      300: 0.89
+    verification_note: 适用于深井高温高压及含硫工况；最终许用值以项目 API 6ACRA 批次质保书复核。
+  P110:
+    aliases: ['P110', 'API P110']
+    group: alloy_steel
+    standard_code: API Spec 5CT
+    year: '2018'
+    table_ref: Table C.5 (最小屈服 758 MPa / 110 ksi)
+    density_kg_m3: 7850
+    youngs_modulus_mpa: 206800
+    poissons_ratio: 0.30
+    yield_strength_20c_mpa: 758
+    tensile_strength_20c_mpa: 862
+    sour_service_max_hrc: null
+    temp_derating_yield:
+      20: 1.00
+      100: 0.95
+      150: 0.91
+      200: 0.86
+    verification_note: 非抗硫钢级，含 H2S 工况须改选 C90/T95/C110 并按 ISO 15156 核验。
