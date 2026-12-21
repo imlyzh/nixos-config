@@ -12,6 +12,13 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.auto-optimise-store = true;
+  # MirrorZ 302 聚合源优先，NixOS 会自动在末尾追加 https://cache.nixos.org/ 兜底
+  nix.settings.substituters = [
+    "https://mirrors.cernet.edu.cn/nix-channels/store"
+  ];
+  nix.settings.trusted-substituters = [
+    "https://mirrors.cernet.edu.cn/nix-channels/store"
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -251,7 +258,6 @@
     CXX = "clang++";
   };
 
-  services.xremap.enable = false;
 #   services.xremap = {
 #     enable = true;
 #     withGnome = true;

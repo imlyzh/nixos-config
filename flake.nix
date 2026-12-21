@@ -32,6 +32,12 @@
   };
 
   outputs = { self, nixpkgs, rust-overlay, home-manager, home-config, dotfiles, ... }@inputs:
+    let
+      desktopTools = { pkgs, ... }: {
+        home.packages = [ pkgs.keepassxc ];
+        services.syncthing.enable = true;
+      };
+    in
     {
       nixosConfigurations = {
         "lyzh-great" = nixpkgs.lib.nixosSystem {
@@ -45,6 +51,7 @@
               home-manager.extraSpecialArgs = { inherit inputs; };
               home-manager.users.lyzh = {
                 imports = [
+                  desktopTools
                   ({config, ...}: {
                     _module.args = {
                       dotfiles=dotfiles;
@@ -79,6 +86,7 @@
               home-manager.extraSpecialArgs = { inherit inputs; };
               home-manager.users.lyzh = {
                 imports = [
+                  desktopTools
                   ({config, ...}: {
                     _module.args = {
                       dotfiles=dotfiles;
@@ -120,6 +128,7 @@
               home-manager.extraSpecialArgs = { inherit inputs; };
               home-manager.users.lyzh = {
                 imports = [
+                  desktopTools
                   ({config, ...}: {
                     _module.args = {
                       dotfiles=dotfiles;
