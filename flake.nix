@@ -83,7 +83,18 @@
             # ./services/matrix-services.nix
             home-manager.nixosModules.home-manager
             {
-              home-manager.extraSpecialArgs = { inherit inputs; };
+              # Rime must be able to write compiled dictionaries to build/.
+              home-manager.extraSpecialArgs.inputs = inputs // {
+                rime-ice = nixpkgs.legacyPackages.x86_64-linux.runCommand "rime-ice-config" {} ''
+                  mkdir -p "$out"
+                  shopt -s dotglob
+                  for item in ${inputs.rime-ice}/*; do
+                    if [ "$(basename "$item")" != build ]; then
+                      ln -s "$item" "$out/"
+                    fi
+                  done
+                '';
+              };
               home-manager.users.lyzh = {
                 imports = [
                   desktopTools
